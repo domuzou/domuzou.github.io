@@ -117,7 +117,7 @@
   .win-box button{ margin-top:14px; background:var(--accent); color:#fff; border:none; font-weight:700; padding:10px 22px; }
   footer{ text-align:center; color:var(--muted); font-size:11.5px; margin-top:22px; }
 </style>
-<script src="img/img1.js"></script><script src="img/img2.js"></script><script src="img/img3.js"></script><script src="img/img4.js"></script><script src="img/img5.js"></script><script src="img/img6.js"></script><script src="img/img7.js"></script><script src="img/img8.js"></script>
+<script src="img/img1.js"></script><script src="img/img2.js"></script><script src="img/img3.js"></script><script src="img/img4.js"></script><script src="img/img5.js"></script><script src="img/img6.js"></script><script src="img/img7.js"></script><script src="img/img8.js"></script><script src="img/img9.js"></script><script src="img/img10.js"></script><script src="img/img11.js"></script><script src="img/img12.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -172,17 +172,18 @@
 
 <script>
 "use strict";
-const APP_VERSION = "1.3";
-const IMAGES = [window.__IMG1,window.__IMG2,window.__IMG3,window.__IMG4,window.__IMG5,window.__IMG6,window.__IMG7,window.__IMG8];
+const APP_VERSION = "1.5";
+const IMAGES = [window.__IMG1,window.__IMG2,window.__IMG3,window.__IMG4,window.__IMG5,window.__IMG6,window.__IMG7,window.__IMG8,window.__IMG9,window.__IMG10,window.__IMG11,window.__IMG12];
 const SUITS = ["♠", "♥", "♦", "♣"];
 const RANK_LABEL = {1:"A", 11:"J", 12:"Q", 13:"K"};
 const BEST_KEY = "nanahun-solitaire-best-v1";
 
 function rankLabel(r){ return RANK_LABEL[r] || String(r); }
 function isRed(suit){ return suit === 1 || suit === 2; }
+let imageSet = [0, 1, 2, 3, 4, 5, 6, 7]; /* 12種から8種を割り当てる */
 function cardImage(card){
   const base = card.suit * 2;
-  return IMAGES[card.rank <= 7 ? base : base + 1];
+  return IMAGES[imageSet[card.rank <= 7 ? base : base + 1]];
 }
 
 let uid = 0;
@@ -207,6 +208,7 @@ let selected = null;  // {type:'waste'|'tableau'|'foundation', col, index}
 let timerId = null;
 
 function newGame(){
+  imageSet = shuffle(IMAGES.map((_, i) => i)).slice(0, 8);
   const deck = shuffle(makeDeck());
   S = { stock: [], waste: [], foundations: [[], [], [], []], tableau: [[], [], [], [], [], [], []],
         moves: 0, seconds: 0, started: false, won: false };
@@ -873,6 +875,8 @@ window.SOLITAIRE = {
   get hint(){ return hint; },
   setState(s){ S = s; history = []; selected = null; hint = null; render(); },
   get historyLength(){ return history.length; },
+  get imageSet(){ return imageSet.slice(); },
+  get imageCount(){ return IMAGES.length; },
   soundMuted, toggleSound
 };
 </script>

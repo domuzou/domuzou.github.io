@@ -82,7 +82,7 @@
   .rcard button{ margin-top:14px; }
   footer{ margin-top:16px; font-size:12.5px; opacity:.85; line-height:1.6; }
 </style>
-<script src="img/img1.js"></script><script src="img/img2.js"></script><script src="img/img3.js"></script><script src="img/img4.js"></script><script src="img/img5.js"></script><script src="img/img6.js"></script><script src="img/img7.js"></script><script src="img/img8.js"></script>
+<script src="img/img1.js"></script><script src="img/img2.js"></script><script src="img/img3.js"></script><script src="img/img4.js"></script><script src="img/img5.js"></script><script src="img/img6.js"></script><script src="img/img7.js"></script><script src="img/img8.js"></script><script src="img/img9.js"></script><script src="img/img10.js"></script><script src="img/img11.js"></script><script src="img/img12.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -118,8 +118,8 @@
 
 <script>
 'use strict';
-const IMGS = [window.__IMG1, window.__IMG2, window.__IMG3, window.__IMG4, window.__IMG5, window.__IMG6, window.__IMG7, window.__IMG8];
-/* 難易度：ペア数 → 列数。絵柄は8種しかないので、9ペア目以降は
+const IMGS = [window.__IMG1, window.__IMG2, window.__IMG3, window.__IMG4, window.__IMG5, window.__IMG6, window.__IMG7, window.__IMG8, window.__IMG9, window.__IMG10, window.__IMG11, window.__IMG12];
+/* 難易度：ペア数 → 列数。絵柄は12種あるので、13ペア目以降は
    同じ絵に印（バリエーション）を付けて別ペアとして区別する */
 const DIFFS = { 8: { cols: 4 }, 12: { cols: 4 }, 18: { cols: 6 } };
 const DIFF_KEY = 'nanahun-shinkei-difficulty-v1';
@@ -252,8 +252,11 @@ function setDifficulty(p){
   newGame();
 }
 function newGame(){
+  const base = shuffle(IMGS.map((_, i) => i));
+  const pairTypes = base.slice(0, Math.min(PAIRS, IMGS.length));
+  for (let k = IMGS.length; k < PAIRS; k++) pairTypes.push(IMGS.length + base[k - IMGS.length]);
   const layout = [];
-  for (let t = 0; t < PAIRS; t++){ layout.push(t, t); }
+  for (const t of pairTypes){ layout.push(t, t); }
   setup(shuffle(layout));
 }
 function startTimer(){
